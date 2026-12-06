@@ -13,6 +13,8 @@ all candles ever lit, and the Dome Repair Fund (virtual money only).
 3. Launch it from the Homebrew Launcher. Sound needs `dspfirm.cdc` (run DSP1 once).
 
 ## Website backend
+App source code: https://github.com/lucasAnni/candles3ds
+
 `supabase.sql` creates the database (Supabase, free tier). Put the project URL and anon key into `config.js`.
 
 Photos and recordings: Wikimedia Commons, see [credits.txt](credits.txt). Not affiliated with Nintendo.
