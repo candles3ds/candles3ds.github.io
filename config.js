@@ -3,6 +3,6 @@
 window.CANDLES_CONFIG = {
   url: 'https://vveskyvopkkdvyyompkn.supabase.co',
   key: 'sb_publishable_g2UH0obq3w1vBJBaQQ1iGw_mUHmHKBH',
-  donateUrl: '', // where the DONATE button leads
-  aboutUrl: '',  // where the ABOUT ME button leads
+  donateUrl: 'https://lucasanni.github.io/Lucas.github.io/', // where the DONATE button leads
+  aboutUrl: 'https://lucasanni.github.io/Lucas.github.io/',  // where the ABOUT ME button leads
 };
