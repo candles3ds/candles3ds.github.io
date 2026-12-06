@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candles 3DS — Virtual Church for Nintendo 3DS (homebrew)</title>
+<meta name="description" content="Candles 3DS: light a virtual church candle on your Nintendo 3DS and it appears here, live. Free homebrew app for Old 3DS and New 3DS.">
+<meta name="keywords" content="candles 3ds, candles3ds, 3ds homebrew, virtual candle, virtual church, nintendo 3ds, 3dsx">
+<meta property="og:title" content="CANDLES 3DS — THE VIRTUAL CHURCH ON YOUR NINTENDO 3DS">
+<meta property="og:description" content="Light a candle on your 3DS. It burns here. Live. In 240p.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/candle.gif">
+<style>
+  body {
+    background: #000 url(img/tile.jpg);
+    color: #ffff00;
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+    margin: 0;
+    cursor: crosshair;
+  }
+  a { color: #00ffff; }
+  a:visited { color: #ff00ff; }
+  .wrap { width: 820px; max-width: 100%; margin: 0 auto; background: rgba(0, 0, 40, .78); border: 6px ridge #c0c000; }
+  marquee, .marq { background: #000; color: #f00; font: bold 18px "Times New Roman", serif; padding: 2px 0; }
+  .marq { overflow: hidden; }
+  .marq span { display: inline-block; white-space: nowrap; animation: scroll 18s linear infinite; padding-left: 100%; }
+  @keyframes scroll { to { transform: translateX(-100%); } }
+  h1 {
+    font: 52px Impact, "Arial Black", sans-serif; text-align: center; margin: 10px 0 0;
+    background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(3px 3px 0 #000) drop-shadow(-1px -1px 0 #fff);
+    transform: skewX(-8deg);
+  }
+  .blink { animation: blink 0.8s steps(1) infinite; }
+  @keyframes blink { 50% { visibility: hidden; } }
+  .rainbow { animation: hue 2s linear infinite; }
+  @keyframes hue { to { filter: hue-rotate(360deg); } }
+  .center { text-align: center; }
+  .box { border: 4px outset #c0c0c0; background: #800000; margin: 10px; padding: 6px; }
+  .box h2 { margin: 0 0 6px; font: bold 24px "Times New Roman", serif; color: #fff; text-shadow: 2px 2px #f0f; text-decoration: underline; }
+  #stand { position: relative; width: 800px; max-width: 100%; aspect-ratio: 800 / 480; margin: 0 auto; border: 5px inset gold; overflow: hidden; }
+  #stand > img.bg { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  .candle { position: absolute; transform: translateX(-50%); width: 2.6%; image-rendering: pixelated; }
+  .candle:hover { filter: drop-shadow(0 0 8px yellow); }
+  #tip { position: absolute; background: #ffffe1; color: #000; border: 1px solid #000; font: 12px Tahoma, sans-serif; padding: 2px 4px; pointer-events: none; display: none; z-index: 5; white-space: nowrap; }
+  table.list { width: 100%; border-collapse: separate; border-spacing: 2px; background: #c0c0c0; color: #000; font-family: "Times New Roman", serif; }
+  table.list th { background: #000080; color: #fff; }
+  table.list td { background: #fff; padding: 2px 4px; }
+  table.list tr.health td:first-child { color: #c00000; }
+  table.list tr.rip td:first-child { color: #000080; }
+  .counter.big { font-size: 40px; color: #ff0; background: #300; }
+  .plaque { margin: 14px auto; width: 92%; background: linear-gradient(#ffe680, #b8860b 60%, #8b6508); color: #3a2000;
+    border: 6px ridge #ffd700; border-radius: 10px; padding: 10px; text-align: center; font-family: "Times New Roman", serif;
+    box-shadow: 0 0 12px #ff0, inset 0 0 18px #fff8; }
+  .plaque-title { font: bold 28px "Times New Roman", serif; letter-spacing: 2px; text-shadow: 1px 1px #fff; }
+  .plaque-sum { font: bold 34px "Courier New", monospace; color: #600; }
+  .plaque-sum small { font-size: 14px; color: #3a2000; }
+  .plaque-note { font: italic 13px "Comic Sans MS", cursive; }
+  .bar { height: 18px; background: #400; border: 3px inset #888; margin: 6px 20px; }
+  .bar div { height: 100%; width: 0.5%; min-width: 3px; background: repeating-linear-gradient(45deg, #0f0 0 10px, #ff0 10px 20px); }
+  a.win { display: inline-block; color: #000; text-decoration: none; }
+  .counter { display: inline-block; background: #000; color: #0f0; font: bold 22px "Courier New", monospace; letter-spacing: 3px; padding: 2px 6px; border: 3px inset #888; }
+  button.win { font: 13px Tahoma, sans-serif; background: #c0c0c0; border: 2px outset #fff; padding: 4px 10px; cursor: pointer; }
+  button.win:active { border-style: inset; }
+  .steps li { margin: 4px 0; }
+  .small { font: 11px Arial, sans-serif; color: #ccc; }
+  .spark { position: fixed; pointer-events: none; z-index: 99; width: 16px; }
+  hr { border: 0; height: 6px; background: linear-gradient(90deg, red, yellow, lime, cyan, blue, magenta, red); }
+</style>
+</head>
+<body>
+<div class="marq"><span>*** WELCOME TO CANDLES 3DS!!! *** THE FIRST VIRTUAL CHURCH ON THE NINTENDO 3DS *** LIGHT A CANDLE ON YOUR 3DS AND IT APPEARS HERE LIVE!!! *** SEND THIS SITE TO 5 FRIENDS *** OLD 3DS SUPPORTED ***</span></div>
+<div class="wrap">
+  <h1>CANDLES 3DS</h1>
+  <p class="center"><img src="img/candle.gif" alt="" height="60"> <b class="blink" style="color:#0f0;font-size:20px">!!! LIVE FROM NINTENDO 3DS CONSOLES !!!</b> <img src="img/candle.gif" alt="" height="60"></p>
+  <p class="center"><img src="img/construction.gif" alt="UNDER CONSTRUCTION"></p>
+
+  <p class="center" style="font-size:20px;color:#fff">CANDLES LIT SINCE THE BEGINNING OF TIME:<br>
+    <span class="counter big" id="total">??????</span></p>
+
+  <div class="plaque" id="dome">
+    <div class="plaque-title">&#9766; DOME REPAIR FUND &#9766;</div>
+    <div class="plaque-sum"><span id="fund">$?.??</span> <small>raised of $1,000,000.00</small></div>
+    <div class="bar"><div id="fundbar"></div></div>
+    <div class="plaque-note">Press DONATE on your 3DS. Every virtual dollar counts!!! (no real money is collected)</div>
+  </div>
+
+  <div class="box">
+    <h2>&#10013; THE CANDLE STAND (LIVE)</h2>
+    <div id="stand"><img class="bg" src="img/stand.jpg" alt="Candle stand"><div id="tip"></div></div>
+    <p class="center" id="status" style="color:#fff">Loading candles... please wait... (56k modem?)</p>
+  </div>
+
+  <div class="box" style="background:#004000">
+    <h2>RECENTLY LIT CANDLES</h2>
+    <table class="list"><thead><tr><th>For</th><th>Name</th><th>Candle</th><th>Lit</th><th>Burns for</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="5">...</td></tr></tbody></table>
+  </div>
+
+  <div class="box" style="background:#400040">
+    <h2>LIGHT A CANDLE FROM YOUR 3DS!!!</h2>
+    <ol class="steps">
+      <li>You need a Nintendo 3DS with custom firmware (see <a href="https://3ds.hacks.guide/" rel="nofollow">3ds.hacks.guide</a>).</li>
+      <li><a href="candles3ds.3dsx" download><b class="rainbow">DOWNLOAD candles3ds.3dsx</b></a> and put it on your SD card in <code>/3ds/</code>.</li>
+      <li>Open it from the Homebrew Launcher, pick a candle, drag it from the pink cup onto the stand.</li>
+      <li>If your 3DS is online, the candle appears <b>HERE</b>. For real. Not kidding.</li>
+    </ol>
+    <p class="center"><img src="img/splash.png" alt="Candles 3DS on a 3DS" width="400" style="border:4px ridge gold;max-width:95%"></p>
+  </div>
+
+  <div class="box center" style="background:#000060">
+    <h2>CHURCH MUSIC</h2>
+    <button class="win" onclick="playSnd('kyrie')">&#9654; PLAY CHOIR</button>
+    <button class="win" onclick="playSnd('hallelujah')">&#9654; HALLELUJAH (1916)</button>
+    <button class="win" onclick="playSnd('bells')">&#128276; BELLS</button>
+    <button class="win" onclick="stopSnd()">&#9632; STOP</button>
+  </div>
+
+  <hr>
+  <p class="center">You are visitor number <span class="counter" id="counter">000000</span></p>
+  <p class="center">
+    <button class="win" onclick="alert('The guestbook is closed since 2004. Sorry!')">Sign my GUESTBOOK</button>
+    <a class="win" id="donateBtn" href="#dome">&#128176; DONATE</a>
+    <a class="win" id="aboutBtn" href="#">&#128100; ABOUT ME</a>
+  </p>
+  <p class="center small">Best viewed in Netscape Navigator 4.0 at 800x600 &bull; Made with Notepad &bull;
+    Not affiliated with Nintendo &bull; <a href="https://github.com/candles3ds/candles3ds.github.io">source</a> &bull;
+    Photos &amp; recordings: Wikimedia Commons (<a href="credits.txt">credits</a>)</p>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://candles3ds.github.io/sitemap.xml
