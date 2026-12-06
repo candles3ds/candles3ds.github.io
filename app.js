@@ -44,7 +44,7 @@
     var since = new Date(Date.now() - BURN[2] * 1000).toISOString();
     var q = cfg.url + '/rest/v1/candles?select=id,created_at,type,size,slot,name&removed=eq.false' +
       '&created_at=gt.' + encodeURIComponent(since) + '&order=created_at.desc&limit=200';
-    return fetch(q, { headers: { apikey: cfg.key, Authorization: 'Bearer ' + cfg.key } })
+    return fetch(q, { headers: { apikey: cfg.key } })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (rows) {
         return {
@@ -119,7 +119,7 @@
     if (!cfg.url || !cfg.key) return Promise.resolve({ candles: 0, fund_cents: 0 });
     return fetch(cfg.url + '/rest/v1/rpc/stats', {
       method: 'POST', body: '{}',
-      headers: { apikey: cfg.key, Authorization: 'Bearer ' + cfg.key, 'Content-Type': 'application/json' },
+      headers: { apikey: cfg.key, 'Content-Type': 'application/json' },
     }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
 
