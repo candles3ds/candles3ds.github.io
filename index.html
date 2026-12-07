@@ -67,12 +67,41 @@
   .steps li { margin: 4px 0; }
   .small { font: 11px Arial, sans-serif; color: #ccc; }
   .spark { position: fixed; pointer-events: none; z-index: 99; width: 16px; }
+  /* tabs */
+  .tabs { display: flex; gap: 4px; padding: 8px 10px 0; border-bottom: 4px ridge #c0c000; }
+  .tabs a { font: bold 18px Tahoma, sans-serif; color: #000; background: #c0c0c0; border: 3px outset #fff; border-bottom: 0;
+    padding: 6px 16px; text-decoration: none; border-radius: 6px 6px 0 0; }
+  .tabs a.on { background: #ffff99; position: relative; top: 4px; }
+  .tab-cards { display: none; }
+  body.on-cards .tab-cards { display: block; }
+  body.on-cards .tab-candles { display: none; }
+  /* postcards */
+  .pchead { font: bold 46px "Segoe Script", "Comic Sans MS", cursive; text-align: center; margin: 12px 0 0;
+    background: linear-gradient(#fff6c0, #e8a820 55%, #fff0a0); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(2px 2px 0 #600) drop-shadow(0 0 8px #ff9); }
+  .pcbox { background: #600030 url(img/glitter.gif); }
+  #pcSearch { font: 16px Tahoma, sans-serif; padding: 4px; width: 60%; border: 3px inset #888; }
+  .pcbtn { display: inline-block; margin: 3px; padding: 3px 10px; border-radius: 14px; text-decoration: none; color: #600;
+    background: linear-gradient(#fff, #ffc0dc); border: 2px solid #ffd700; font: bold 15px "Comic Sans MS", cursive; }
+  .pcbtn:hover { background: linear-gradient(#ffe, #ff80b0); }
+  .pc { margin: 14px auto; max-width: 640px; }
+  .pcimg { position: relative; border: 5px ridge gold; line-height: 0; }
+  .pcimg img { width: 100%; display: block; }
+  .pcimg::after { content: ""; position: absolute; inset: 0; background: url(img/glitter.gif); pointer-events: none; }
+  .pcsub { position: absolute; left: 0; right: 0; bottom: 4%; text-align: center; line-height: 1.2; color: #fff;
+    font: 600 clamp(11px, 2.4vw, 17px) Arial, Helvetica, sans-serif; text-shadow: 0 0 3px #000, 1px 1px 2px #000, -1px -1px 2px #000; z-index: 1; padding: 0 6%; }
+  .pcto { background: #fff0f6; color: #600; font: 15px "Comic Sans MS", cursive; padding: 4px 8px; border: 2px solid #ffd700; border-top: 0; }
+  .pcname { color: #ff0; }
+  #pcAll { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+  .pcmini .pcsub { position: static; font-size: 11px; background: #000; padding: 3px 4px; }
   hr { border: 0; height: 6px; background: linear-gradient(90deg, red, yellow, lime, cyan, blue, magenta, red); }
 </style>
 </head>
 <body>
 <div class="marq"><span>*** WELCOME TO CANDLES 3DS!!! *** THE FIRST VIRTUAL CHURCH ON THE NINTENDO 3DS *** LIGHT A CANDLE ON YOUR 3DS AND IT APPEARS HERE LIVE!!! *** SEND THIS SITE TO 5 FRIENDS *** OLD 3DS SUPPORTED ***</span></div>
 <div class="wrap">
+  <div class="tabs"><a href="#" data-tab="candles" class="on">&#9766; CANDLES</a><a href="#cards" data-tab="cards">&#10024; POSTCARDS / ОТКРЫТКИ</a></div>
+  <div class="tab-candles">
   <h1>CANDLES 3DS</h1>
   <p class="center"><img src="img/candle.gif" alt="" height="60"> <b class="blink" style="color:#0f0;font-size:20px">!!! LIVE FROM NINTENDO 3DS CONSOLES !!!</b> <img src="img/candle.gif" alt="" height="60"></p>
   <p class="center"><img src="img/construction.gif" alt="UNDER CONSTRUCTION"></p>
@@ -118,6 +147,43 @@
     <button class="win" onclick="stopSnd()">&#9632; STOP</button>
   </div>
 
+  </div>
+
+  <div class="tab-cards">
+    <div class="pchead">&#10024; Блестяшки 3DS &#10024;</div>
+    <p class="center" style="color:#fff;font-size:18px">"Good morning!" glitter cards, like the ones your mom sends on WhatsApp.<br>
+      Send one from your 3DS to anyone by name. It shows up here. Forever.</p>
+    <p class="center" style="font-size:20px;color:#fff">CARDS SENT SO FAR:<br><span class="counter big" id="pcTotal">??????</span></p>
+
+    <div class="box pcbox">
+      <h2>&#128140; FIND YOUR NAME</h2>
+      <p class="center"><input id="pcSearch" type="search" placeholder="type a name... Таня, Mom, Серёга..." autocomplete="off"></p>
+      <div id="pcNames" class="center">Loading names...</div>
+    </div>
+
+    <div class="box pcbox" id="pcFeedBox">
+      <h2 id="pcTitle">&#10024; FRESH CARDS &#10024;</h2>
+      <div id="pcFeed">Loading...</div>
+      <p class="center"><a class="pcbtn" href="#cards">&#8635; show fresh cards</a></p>
+    </div>
+
+    <div class="box" style="background:#400040">
+      <h2>SEND A CARD FROM YOUR 3DS!!!</h2>
+      <ol class="steps">
+        <li>You need a Nintendo 3DS with custom firmware (see <a href="https://3ds.hacks.guide/" rel="nofollow">3ds.hacks.guide</a>).</li>
+        <li><a href="blest3ds.3dsx" download><b class="rainbow">DOWNLOAD blest3ds.3dsx</b></a> and put it on your SD card in <code>/3ds/</code>.</li>
+        <li>Pick a card, press SEND, type who it's for. The text on the card stays Russian (that's the vibe), English subtitles are at the bottom.</li>
+        <li>If your 3DS is online, the card appears <b>HERE</b> under that name.</li>
+      </ol>
+    </div>
+
+    <div class="box" style="background:#004040">
+      <h2>ALL 50 CARDS</h2>
+      <div id="pcAll"></div>
+      <p class="small center">Real photos from Wikimedia Commons, glitter added by hand (<a href="cards/credits.txt">photo credits</a>).</p>
+    </div>
+  </div>
+
   <hr>
   <p class="center">You are visitor number <span class="counter" id="counter">000000</span></p>
   <p class="center">
@@ -131,5 +197,7 @@
 </div>
 <script src="config.js?v=2"></script>
 <script src="app.js?v=2"></script>
+<script src="cards.js?v=1"></script>
+<script src="postcards.js?v=1"></script>
 </body>
 </html>
